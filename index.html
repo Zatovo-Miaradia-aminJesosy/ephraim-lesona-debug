@@ -1,0 +1,535 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d18">
+  <title>Phone Tracker | Dark Edition</title>
+
+  <!-- Leaflet Map -->
+  <link rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Inter, system-ui, sans-serif;
+    }
+
+    body {
+      background: #080d18;
+      color: #f1f5f9;
+      min-height: 100vh;
+    }
+
+    header {
+      padding: 22px 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #202b40;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 800;
+      color: #60a5fa;
+    }
+
+    .status {
+      font-size: 12px;
+      color: #4ade80;
+    }
+
+    main {
+      width: 90%;
+      max-width: 1050px;
+      margin: 40px auto;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 42px);
+      margin-bottom: 12px;
+    }
+
+    .hero h1 span {
+      color: #60a5fa;
+    }
+
+    .hero p {
+      color: #94a3b8;
+      line-height: 1.6;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: #111a2b;
+      border: 1px solid #26334b;
+      border-radius: 18px;
+      padding: 25px;
+    }
+
+    .card h2 {
+      font-size: 19px;
+      margin-bottom: 10px;
+    }
+
+    .description {
+      font-size: 13px;
+      color: #94a3b8;
+      margin-bottom: 22px;
+      line-height: 1.5;
+    }
+
+    input {
+      width: 100%;
+      padding: 15px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #080d18;
+      color: white;
+      outline: none;
+      font-size: 15px;
+      margin-bottom: 13px;
+    }
+
+    input:focus {
+      border-color: #60a5fa;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .2s;
+      margin-bottom: 10px;
+    }
+
+    button:hover {
+      background: #3b82f6;
+      transform: translateY(-1px);
+    }
+
+    button.secondary {
+      background: #263449;
+    }
+
+    button.danger {
+      background: #991b1b;
+    }
+
+    .result {
+      margin-top: 15px;
+      padding: 15px;
+      background: #080d18;
+      border-radius: 10px;
+      border: 1px solid #26334b;
+      display: none;
+    }
+
+    .result p {
+      padding: 7px 0;
+      color: #cbd5e1;
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+
+    .result strong {
+      color: #60a5fa;
+    }
+
+    .notice {
+      color: #fbbf24;
+      font-size: 12px;
+      line-height: 1.5;
+      margin-top: 12px;
+    }
+
+    #map {
+      width: 100%;
+      height: 300px;
+      margin-top: 15px;
+      border-radius: 12px;
+      display: none;
+      z-index: 1;
+    }
+
+    .gps-status {
+      color: #94a3b8;
+      font-size: 13px;
+      margin: 12px 0;
+      line-height: 1.5;
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 15px;
+      color: #64748b;
+      font-size: 12px;
+    }
+
+    @media(max-width: 700px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      header {
+        padding: 20px 5%;
+      }
+
+      main {
+        margin: 30px auto;
+      }
+
+      .card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">⌖ PHONE TRACKER</div>
+  <div class="status">● SYSTEM ONLINE</div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <h1>Smart <span>Phone Locator</span></h1>
+    <p>
+      Phone number information and GPS location
+      in one modern platform.
+    </p>
+  </section>
+
+  <section class="grid">
+
+    <!-- PHONE NUMBER LOOKUP -->
+    <div class="card">
+      <h2>01. Phone Lookup</h2>
+
+      <p class="description">
+        Analyse un numéro et découvre son pays,
+        son indicatif et les informations disponibles.
+      </p>
+
+      <input
+        type="tel"
+        id="phone"
+        placeholder="+261 34 12 345 67"
+        autocomplete="tel"
+      >
+
+      <button onclick="lookupPhone()">
+        Analyser le numéro
+      </button>
+
+      <div class="result" id="phoneResult">
+        <p><strong>Numéro :</strong> <span id="rNumber"></span></p>
+        <p><strong>Pays :</strong> <span id="rCountry"></span></p>
+        <p><strong>Indicatif :</strong> <span id="rCode"></span></p>
+        <p><strong>Format national :</strong> <span id="rNational"></span></p>
+        <p><strong>Type :</strong> <span id="rType"></span></p>
+        <p><strong>Validité :</strong> <span id="rValid"></span></p>
+        <p><strong>Opérateur :</strong> <span id="rCarrier"></span></p>
+      </div>
+
+      <p class="notice">
+        ⚠️ Les informations de pays et de format ne donnent
+        pas la position GPS. L'opérateur ne peut pas être
+        garanti par cette analyse.
+      </p>
+    </div>
+
+    <!-- GPS LOCATION -->
+    <div class="card">
+      <h2>02. GPS Location</h2>
+
+      <p class="description">
+        Obtiens ta position GPS actuelle après autorisation
+        explicite du navigateur.
+      </p>
+
+      <button onclick="startGPS()">
+        Autoriser et localiser
+      </button>
+
+      <button class="secondary" onclick="stopGPS()">
+        Arrêter le suivi
+      </button>
+
+      <div class="gps-status" id="gpsStatus">
+        GPS en attente d'autorisation.
+      </div>
+
+      <div class="result" id="gpsResult">
+        <p><strong>Latitude :</strong> <span id="latitude"></span></p>
+        <p><strong>Longitude :</strong> <span id="longitude"></span></p>
+        <p><strong>Précision :</strong> <span id="accuracy"></span></p>
+        <p><strong>Dernière mise à jour :</strong> <span id="updated"></span></p>
+
+        <button class="secondary" onclick="openMaps()">
+          Ouvrir dans Google Maps
+        </button>
+      </div>
+
+      <div id="map"></div>
+
+      <p class="notice">
+        🔒 Le GPS fonctionne uniquement avec le consentement
+        de la personne qui utilise ce navigateur.
+      </p>
+    </div>
+
+    <div class="card full">
+      <h2>À propos du système</h2>
+      <p class="description">
+        Phone Tracker est un outil de démonstration qui
+        combine l'analyse des numéros de téléphone et
+        la géolocalisation consentie.
+        Il ne permet pas de localiser secrètement un
+        téléphone à partir de son numéro.
+      </p>
+    </div>
+
+  </section>
+</main>
+
+<footer>
+  PHONE TRACKER © 2026 — Dark Edition
+</footer>
+
+<!-- Phone number library -->
+<script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1/bundle/libphonenumber-js.min.js"></script>
+
+<!-- Leaflet map library -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+  // ==================================
+  // 1. PHONE NUMBER ANALYSIS
+  // ==================================
+
+  function lookupPhone() {
+    const input = document.getElementById("phone").value.trim();
+    const result = document.getElementById("phoneResult");
+
+    if (!input) {
+      alert("Veuillez entrer un numéro.");
+      return;
+    }
+
+    try {
+      const phone = libphonenumber.parsePhoneNumber(
+        input,
+        "MG"
+      );
+
+      if (!phone) {
+        throw new Error("Numéro incorrect");
+      }
+
+      const countries = new Intl.DisplayNames(
+        ["fr"],
+        { type: "region" }
+      );
+
+      const country = phone.country
+        ? countries.of(phone.country)
+        : "Pays non identifié";
+
+      const types = {
+        MOBILE: "Mobile",
+        FIXED_LINE: "Ligne fixe",
+        FIXED_LINE_OR_MOBILE: "Fixe ou mobile",
+        TOLL_FREE: "Numéro gratuit",
+        PREMIUM_RATE: "Numéro surtaxé",
+        VOIP: "VoIP"
+      };
+
+      document.getElementById("rNumber").textContent =
+        phone.formatInternational();
+
+      document.getElementById("rCountry").textContent =
+        country || "Non disponible";
+
+      document.getElementById("rCode").textContent =
+        "+" + phone.countryCallingCode;
+
+      document.getElementById("rNational").textContent =
+        phone.formatNational();
+
+      document.getElementById("rType").textContent =
+        types[phone.getType()] || "Inconnu";
+
+      document.getElementById("rValid").textContent =
+        phone.isValid() ? "Numéro valide ✓" : "Format non valide";
+
+      document.getElementById("rCarrier").textContent =
+        "Non disponible sans base opérateur/API";
+
+      result.style.display = "block";
+
+    } catch (error) {
+      alert("Numéro invalide ou format non reconnu.");
+      result.style.display = "none";
+    }
+  }
+
+  // ==================================
+  // 2. GPS LOCATION
+  // ==================================
+
+  let map = null;
+  let marker = null;
+  let watchId = null;
+  let currentPosition = null;
+
+  function startGPS() {
+    if (!navigator.geolocation) {
+      document.getElementById("gpsStatus").textContent =
+        "La géolocalisation n'est pas supportée.";
+      return;
+    }
+
+    if (!window.isSecureContext) {
+      document.getElementById("gpsStatus").textContent =
+        "Utilisez HTTPS ou localhost pour accéder au GPS.";
+      return;
+    }
+
+    if (watchId !== null) {
+      return;
+    }
+
+    document.getElementById("gpsStatus").textContent =
+      "Demande d'autorisation GPS...";
+
+    watchId = navigator.geolocation.watchPosition(
+      showPosition,
+      showError,
+      {
+        enableHighAccuracy: true,
+        maximumAge: 0,
+        timeout: 20000
+      }
+    );
+  }
+
+  function showPosition(position) {
+    currentPosition = position;
+
+    const lat = position.coords.latitude;
+    const lng = position.coords.longitude;
+
+    document.getElementById("latitude").textContent =
+      lat.toFixed(6);
+
+    document.getElementById("longitude").textContent =
+      lng.toFixed(6);
+
+    document.getElementById("accuracy").textContent =
+      Math.round(position.coords.accuracy) + " mètres";
+
+    document.getElementById("updated").textContent =
+      new Date(position.timestamp).toLocaleTimeString();
+
+    document.getElementById("gpsResult").style.display =
+      "block";
+
+    document.getElementById("gpsStatus").textContent =
+      "Position GPS actualisée avec succès.";
+
+    document.getElementById("map").style.display =
+      "block";
+
+    if (!map) {
+      map = L.map("map").setView([lat, lng], 16);
+
+      L.tileLayer(
+        "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+        {
+          attribution: "&copy; OpenStreetMap contributors"
+        }
+      ).addTo(map);
+
+      marker = L.marker([lat, lng])
+        .addTo(map)
+        .bindPopup("Position GPS autorisée")
+        .openPopup();
+
+    } else {
+      marker.setLatLng([lat, lng]);
+      map.setView([lat, lng], 16);
+    }
+
+    setTimeout(() => map.invalidateSize(), 100);
+  }
+
+  function showError(error) {
+    const messages = {
+      1: "Autorisation GPS refusée.",
+      2: "Position GPS indisponible.",
+      3: "Délai GPS dépassé."
+    };
+
+    document.getElementById("gpsStatus").textContent =
+      messages[error.code] || "Erreur GPS inconnue.";
+
+    if (error.code === 1) {
+      stopGPS();
+    }
+  }
+
+  function stopGPS() {
+    if (watchId !== null) {
+      navigator.geolocation.clearWatch(watchId);
+      watchId = null;
+    }
+
+    document.getElementById("gpsStatus").textContent =
+      "Suivi GPS arrêté.";
+  }
+
+  function openMaps() {
+    if (!currentPosition) return;
+
+    const lat = currentPosition.coords.latitude;
+    const lng = currentPosition.coords.longitude;
+
+    window.open(
+      `https://www.google.com/maps?q=${lat},${lng}`,
+      "_blank",
+      "noopener"
+    );
+  }
+
+</script>
+</body>
+</html>
