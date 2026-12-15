@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>YFD · PRO — Téléchargeur Vidéo &amp; Audio</title>
+  <meta name="description" content="Téléchargeur vidéo et audio haute précision, fluide et installable sur Android comme une application native." />
+
+  <!-- PWA & Android Meta -->
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <meta name="theme-color" content="#050507" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg" />
+  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png" />
+
+  <!-- OpenGraph -->
+  <meta property="og:title" content="YFD · PRO — Téléchargeur Vidéo & Audio" />
+  <meta property="og:description" content="Interface studio monochrome & bleu, fluidité maximale, compatible GitHub Pages et Android PWA." />
+  <meta property="og:image" content="./assets/img/og-preview.png" />
+  <meta property="og:type" content="website" />
+
+  <!-- Feuilles de style modulaires -->
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/animations.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header Sticky -->
+    <header class="app-header">
+      <div class="header-inner">
+        <a href="./index.html" class="brand" aria-label="YFD Pro Accueil">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 4v12m0 0-4.5-4.5M12 16l4.5-4.5" />
+              <path d="M5 20h14" stroke="#3b82f6" />
+            </svg>
+          </span>
+          <span>YFD<span class="brand-dot">·</span>PRO</span>
+          <span class="brand-badge">PWA</span>
+        </a>
+
+        <nav class="desktop-tabs" aria-label="Navigation principale">
+          <button type="button" class="desktop-tab is-active" data-view="extract">Extraire</button>
+          <button type="button" class="desktop-tab" data-view="history">Historique</button>
+          <button type="button" class="desktop-tab" data-view="settings">Réglages</button>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" id="install-btn" class="btn-install" title="Installer sur Android / Desktop">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="7" y="2" width="10" height="20" rx="2" />
+              <path d="M12 18h.01" />
+            </svg>
+            <span>Installer</span>
+          </button>
+
+          <button type="button" id="theme-toggle-btn" class="btn-icon" aria-label="Basculer le thème clair/sombre" title="Thème Monochrome">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Espace de travail principal -->
+    <main class="app-main">
+      <!-- Vue 1 : Extracteur -->
+      <section id="view-extract" class="view-section is-active">
+        <div class="hero anim-fade-up">
+          <div class="hero-eyebrow">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Moteur Studio · 4K &amp; Lossless</span>
+          </div>
+          <h1 class="hero-title">Téléchargez vos médias <span>sans friction.</span></h1>
+          <p class="hero-subtitle">
+            Collez un lien YouTube, TikTok, Instagram, X ou flux direct. Interface monochrome ultra-fluide, installable sur Android.
+          </p>
+        </div>
+
+        <form id="extract-form" class="extractor-card anim-fade-up anim-delay-1" novalidate>
+          <div class="url-bar">
+            <svg class="url-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+
+            <label for="url-input" class="sr-only">Lien de la vidéo ou de l'audio</label>
+            <input
+              id="url-input"
+              class="url-input"
+              type="url"
+              inputmode="url"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="https://youtube.com/watch?v=..."
+              required
+            />
+
+            <div class="url-tools">
+              <button type="button" id="paste-btn" class="chip-action" title="Coller depuis le presse-papiers">Coller</button>
+              <button type="button" id="clear-btn" class="chip-action" title="Effacer le champ">Effacer</button>
+            </div>
+
+            <button type="submit" id="extract-btn" class="btn-primary extract-btn">
+              Extraire
+            </button>
+          </div>
+
+          <div class="controls-row">
+            <div class="segmented" role="group" aria-label="Type de média">
+              <button type="button" class="seg-btn is-active" data-mode="video">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="5" width="20" height="14" rx="2" />
+                  <polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none" />
+                </svg>
+                Vidéo
+              </button>
+              <button type="button" class="seg-btn" data-mode="audio">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 18V5l12-2v13" />
+                  <circle cx="6" cy="18" r="3" />
+                  <circle cx="18" cy="16" r="3" />
+                </svg>
+                Audio
+              </button>
+            </div>
+
+            <div id="quality-pills" class="quality-pills" aria-label="Sélection de qualité"></div>
+          </div>
+
+          <div class="platform-status">
+            <span id="platform-badge" class="platform-pill">En attente d'un lien</span>
+            <span id="backend-status" class="mono">Mode : Aperçu statique (GitHub / Local)</span>
+          </div>
+        </form>
+
+        <!-- Carte de résultat dynamique -->
+        <div id="result-container" hidden></div>
+
+        <!-- Bento Points Forts -->
+        <div class="bento-grid anim-fade-up anim-delay-2">
+          <div class="bento-card">
+            <div class="bento-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+              </svg>
+            </div>
+            <h3 class="bento-title">Fluidité 120Hz</h3>
+            <p class="bento-desc">Architecture ES Modules sans framework lourd, animations GPU pures et zéro latence au toucher.</p>
+          </div>
+
+          <div class="bento-card">
+            <div class="bento-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="6" y="2" width="12" height="20" rx="2.5" />
+                <path d="M12 18h.01" />
+              </svg>
+            </div>
+            <h3 class="bento-title">App Android (PWA)</h3>
+            <p class="bento-desc">Installable sur l'écran d'accueil Android en plein écran avec icône native et cache hors-ligne.</p>
+          </div>
+
+          <div class="bento-card">
+            <div class="bento-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </div>
+            <h3 class="bento-title">GitHub &amp; Local</h3>
+            <p class="bento-desc">Chemins relatifs universels. Fonctionne sur GitHub Pages, Vercel, ou en serveur local avec yt-dlp.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Vue 2 : Historique -->
+      <section id="view-history" class="view-section">
+        <div class="history-header">
+          <div>
+            <h2>Historique récent</h2>
+            <p class="field-hint">Stocké localement sur votre appareil.</p>
+          </div>
+          <button type="button" id="clear-history-btn" class="btn-secondary">Tout effacer</button>
+        </div>
+        <div id="history-list" class="history-list"></div>
+      </section>
+
+      <!-- Vue 3 : Réglages -->
+      <section id="view-settings" class="view-section">
+        <div>
+          <h2>Réglages du moteur</h2>
+          <p class="field-hint">Connectez un backend local (yt-dlp) ou une instance API Cobalt pour l'extraction binaire réelle.</p>
+        </div>
+
+        <div class="settings-card">
+          <div class="field-group">
+            <label for="api-endpoint-input" class="field-label">URL du serveur d'extraction (optionnel)</label>
+            <input
+              id="api-endpoint-input"
+              class="field-input mono"
+              type="url"
+              placeholder="http://localhost:8787 ou https://votre-api-cobalt.tld"
+            />
+            <span class="field-hint">
+              Laissez vide sur GitHub Pages pour utiliser le mode Aperçu Statique + liens directs. En local, lancez <code>python3 server/local_server.py</code>.
+            </span>
+          </div>
+
+          <label style="display:flex;align-items:center;gap:10px;font-size:0.88rem;cursor:pointer;">
+            <input id="strip-meta-checkbox" type="checkbox" style="width:18px;height:18px;accent-color:var(--blue-600);" />
+            <span>Supprimer les métadonnées EXIF/Trackers lors de l'extraction</span>
+          </label>
+
+          <div>
+            <button type="button" id="save-settings-btn" class="btn-primary">Enregistrer</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>YFD · PRO — Monochrome &amp; Electric Blue Edition</span>
+      <span class="mono">PWA v1.0.0 · GitHub &amp; Local Ready</span>
+    </footer>
+
+    <!-- Navigation Basse Mobile (Android Native Style) -->
+    <nav class="mobile-nav" aria-label="Navigation mobile">
+      <button type="button" class="mobile-nav-btn is-active" data-view="extract">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 4v12m0 0-4.5-4.5M12 16l4.5-4.5" />
+          <path d="M5 20h14" />
+        </svg>
+        <span>Extraire</span>
+      </button>
+      <button type="button" class="mobile-nav-btn" data-view="history">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9" />
+          <polyline points="12 7 12 12 15 14" />
+        </svg>
+        <span>Historique</span>
+      </button>
+      <button type="button" class="mobile-nav-btn" data-view="settings">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3" />
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+        </svg>
+        <span>Réglages</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Modale Guide d'installation Android -->
+  <div id="install-modal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-labelledby="install-modal-title">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h3 id="install-modal-title">Installer sur Android</h3>
+        <button type="button" id="modal-close-btn" class="btn-icon" aria-label="Fermer">✕</button>
+      </div>
+      <p class="bento-desc">
+        YFD · PRO est une Progressive Web App (PWA). Pour l'installer comme une application Android native :
+      </p>
+      <ol style="padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:0.86rem;color:var(--text-secondary);">
+        <li>Ouvrez ce site dans <strong>Google Chrome</strong> (via HTTPS sur GitHub Pages ou localhost).</li>
+        <li>Touchez le menu <strong>⋮</strong> en haut à droite du navigateur.</li>
+        <li>Sélectionnez <strong>« Installer l'application »</strong> ou <strong>« Ajouter à l'écran d'accueil »</strong>.</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- Pile de notifications -->
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <!-- Point d'entrée ES Module -->
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
