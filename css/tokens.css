@@ -1,0 +1,98 @@
+/* ==========================================================================
+   YFD · PRO — Design Tokens (Monochrome Studio + Bleu Électrique)
+   ========================================================================== */
+
+:root {
+  /* Couleurs de fond (Monochrome Noir Studio) */
+  --bg-canvas: #050507;
+  --bg-elevated: #0b0d12;
+  --bg-surface: #11141c;
+  --bg-surface-hover: #171b26;
+  --bg-glass: rgba(13, 16, 23, 0.78);
+  --bg-input: #080a0f;
+
+  /* Bordures & Séparateurs */
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --border-medium: rgba(255, 255, 255, 0.13);
+  --border-strong: rgba(255, 255, 255, 0.22);
+
+  /* Typographie Monochrome */
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --text-inverse: #050507;
+
+  /* Accent Bleu Électrique */
+  --blue-400: #60a5fa;
+  --blue-500: #3b82f6;
+  --blue-600: #2563eb;
+  --blue-700: #1d4ed8;
+  --blue-glow: rgba(37, 99, 235, 0.28);
+  --blue-soft: rgba(59, 130, 246, 0.12);
+  --blue-border: rgba(59, 130, 246, 0.42);
+
+  /* États sémantiques sobres */
+  --status-success: #10b981;
+  --status-success-bg: rgba(16, 185, 129, 0.12);
+  --status-warning: #f59e0b;
+  --status-warning-bg: rgba(245, 158, 11, 0.12);
+  --status-danger: #ef4444;
+  --status-danger-bg: rgba(239, 68, 68, 0.12);
+
+  /* Familles de polices */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Rayons */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+  --radius-pill: 9999px;
+
+  /* Ombres & Profondeur */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.72);
+  --shadow-blue: 0 8px 28px rgba(37, 99, 235, 0.35);
+
+  /* Courbes d'animation haute fluidité (60/120fps) */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 150ms;
+  --duration-base: 260ms;
+  --duration-slow: 420ms;
+
+  /* Layout */
+  --header-height: 64px;
+  --bottom-nav-height: 68px;
+  --container-max: 920px;
+}
+
+/* Thème Clair Monochrome + Bleu (activable en 1 clic) */
+[data-theme="light"] {
+  --bg-canvas: #f8fafc;
+  --bg-elevated: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-surface-hover: #f1f5f9;
+  --bg-glass: rgba(255, 255, 255, 0.84);
+  --bg-input: #f1f5f9;
+
+  --border-subtle: rgba(15, 23, 42, 0.08);
+  --border-medium: rgba(15, 23, 42, 0.14);
+  --border-strong: rgba(15, 23, 42, 0.25);
+
+  --text-primary: #09090b;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-inverse: #ffffff;
+
+  --blue-glow: rgba(37, 99, 235, 0.18);
+  --blue-soft: rgba(37, 99, 235, 0.09);
+
+  --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 12px 30px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 24px 56px rgba(15, 23, 42, 0.12);
+  --shadow-blue: 0 8px 24px rgba(37, 99, 235, 0.25);
+}
